@@ -32,6 +32,7 @@ body{
     #1a0606,
     #f23636
   );
+  overflow-x: hidden;
 }
 
 /* !Home Page */
