@@ -1,5 +1,9 @@
 let recipeSection = document.querySelector(".recipe-section")
 let recipeSlider = document.querySelector(".trending-recipes-slider")
+let cuisineDropdown = document.getElementById("cuisines")
+let mealsDropdown = document.getElementById("meals")
+console.log(cuisineDropdown)
+
 let api = "https://dummyjson.com/recipes?limit=50"
 
 let allRecipes = []
@@ -11,6 +15,7 @@ async function extractingRecipeData() {
     allRecipes = recipes
     recipeSection.innerHTML = allRecipes.map(item => createCard(item)).join(" ")
     recipeSlider.innerHTML = allRecipes.map(item => createCard(item)).join(" ")
+    dropdownOptions()
   } catch (error) {
     recipeSection.innerHTML = error
   }
@@ -43,5 +48,23 @@ function createCard(item) {
       </div>
       `
 }
+
+function dropdownOptions() {
+  let cuisineList = [...new Set(allRecipes.map((item) => item.cuisine))]
+  cuisineList.map((cuisine) => {
+    cuisineDropdown.innerHTML += `
+    <option value=${cuisine}>${cuisine}</option>
+    `
+  })
+  let mealsList = [...new Set(allRecipes.map((item) => item.mealType[0]))]
+   mealsList.map((meals) => {
+    mealsDropdown.innerHTML += `
+    <option value=${meals}>${meals}</option>
+    `
+  })
+}
+
+
+
 
 extractingRecipeData()
