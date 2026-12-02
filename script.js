@@ -1,8 +1,12 @@
 let recipeSection = document.querySelector(".recipe-section")
 let recipeSlider = document.querySelector(".trending-recipes-slider")
+
 let cuisineDropdown = document.getElementById("cuisines")
 let mealsDropdown = document.getElementById("meals")
-console.log(cuisineDropdown)
+let levelsDropdown = document.getElementById("levels")
+let ratingsDropdown = document.getElementById("ratings")
+let searchField = document.getElementById("search-field")
+
 
 let api = "https://dummyjson.com/recipes?limit=50"
 
@@ -57,12 +61,39 @@ function dropdownOptions() {
     `
   })
   let mealsList = [...new Set(allRecipes.map((item) => item.mealType[0]))]
-   mealsList.map((meals) => {
+  mealsList.map((meals) => {
     mealsDropdown.innerHTML += `
     <option value=${meals}>${meals}</option>
     `
   })
+  let levelsList = [...new Set(allRecipes.map(item => item.difficulty))]
+  levelsList.map((levels) => {
+    levelsDropdown.innerHTML += `
+    <option value=${levels}>${levels}</option>
+    `
+  })
+  ratingsDropdown.innerHTML += `
+  <option value="5">5⭐</option>
+  <option value="4.5+">4.5+⭐</option>
+  <option value="4+">4+⭐</option>
+  `
 }
+
+function filterRecipes() {
+  let searchValue = searchField.value.toLowerCase()
+  let cuisineValue = cuisineDropdown.value
+  let mealValue = mealsDropdown.value
+  let levelValue = levelsDropdown.value
+  let ratingsValue = ratingsDropdown.value
+  console.log(searchValue, cuisineValue, mealValue, levelValue, ratingsValue)
+}
+
+searchField.addEventListener("input", filterRecipes)
+cuisineDropdown.addEventListener("change", filterRecipes)
+mealsDropdown.addEventListener("change", filterRecipes)
+levelsDropdown.addEventListener("change", filterRecipes)
+ratingsDropdown.addEventListener("change", filterRecipes)
+
 
 
 
