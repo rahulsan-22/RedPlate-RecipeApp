@@ -74,8 +74,8 @@ function dropdownOptions() {
   })
   ratingsDropdown.innerHTML += `
   <option value="5">5⭐</option>
-  <option value="4.5+">4.5+⭐</option>
-  <option value="4+">4+⭐</option>
+  <option value="4.5">4.5+⭐</option>
+  <option value="4">4+⭐</option>
   `
 }
 
@@ -85,7 +85,25 @@ function filterRecipes() {
   let mealValue = mealsDropdown.value
   let levelValue = levelsDropdown.value
   let ratingsValue = ratingsDropdown.value
-  console.log(searchValue, cuisineValue, mealValue, levelValue, ratingsValue)
+
+  let matchingRecipes = allRecipes.filter((item) => {
+    let searchMatch = item.name.toLowerCase().includes(searchValue)
+    let cuisineMatch = cuisineValue === "NA" || item.cuisine === cuisineValue
+    let mealMatch = mealValue === "NA" || item.mealType[0] === mealValue
+    let levelMatch = levelValue === "NA" || item.difficulty === levelValue
+    let ratingsMatch = ratingsValue === "NA" || item.rating >= Number(ratingsValue)
+    return searchMatch && cuisineMatch && mealMatch && levelMatch && ratingsMatch
+  })
+
+  if (matchingRecipes.length === 0) {
+    recipeSection.innerHTML = "<h2>NO RECIPES FOUND</h2>"
+  } else {
+    recipeSection.innerHTML= ""
+    matchingRecipes.forEach((item) => {
+      recipeSection.innerHTML += createCard(item)
+    })
+  }
+
 }
 
 searchField.addEventListener("input", filterRecipes)
@@ -93,9 +111,5 @@ cuisineDropdown.addEventListener("change", filterRecipes)
 mealsDropdown.addEventListener("change", filterRecipes)
 levelsDropdown.addEventListener("change", filterRecipes)
 ratingsDropdown.addEventListener("change", filterRecipes)
-
-
-
-
 
 extractingRecipeData()
