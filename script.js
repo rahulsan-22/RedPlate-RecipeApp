@@ -11,6 +11,7 @@ let searchField = document.getElementById("search-field")
 let api = "https://dummyjson.com/recipes?limit=50"
 
 let allRecipes = []
+let favouriteRecipes = []
 
 async function extractingRecipeData() {
   try {
@@ -31,7 +32,7 @@ function createCard(item) {
         <div class="img-section">
           <p class="recipe-level">${item.difficulty}</p>
           <img src=${item.image} alt=${item.name}>
-          <p class="wishlist">
+          <p class="wishlist" onclick="addToFavourites(${item.id})">
             <i class="fa-solid fa-heart"></i>
           </p>
         </div>
@@ -52,6 +53,31 @@ function createCard(item) {
       </div>
       `
 }
+
+function addToFavourites(id) {
+  let selectedRecipe = allRecipes.find((item) => item.id === id)
+  let alreadyExists = favouriteRecipes.find((item) => item.id === id)
+  if (alreadyExists) {
+    favouriteRecipes = favouriteRecipes.filter((item) => item.id !== id)
+  } else {
+    favouriteRecipes.push(selectedRecipe)
+  }
+  displayFavouriteRecipes()
+}
+
+function displayFavouriteRecipes() {
+  let favRecipeSection = document.querySelector(".fav-item-section")
+  if (favouriteRecipes.length === 0) {
+    favRecipeSection.innerHTML = `
+      <p id="empty-icon">♥</p>
+      <p id="empty-fav-caption">No favorites yet. Tap the heart on any recipe to save it.</p>
+    `
+  } else {
+    favRecipeSection.innerHTML = favouriteRecipes.map((item)=>createCard(item)).join(" ")
+  }
+}
+displayFavouriteRecipes()
+
 
 function dropdownOptions() {
   let cuisineList = [...new Set(allRecipes.map((item) => item.cuisine))]
@@ -85,7 +111,6 @@ function filterRecipes() {
   let mealValue = mealsDropdown.value
   let levelValue = levelsDropdown.value
   let ratingsValue = ratingsDropdown.value
-
   let matchingRecipes = allRecipes.filter((item) => {
     let searchMatch = item.name.toLowerCase().includes(searchValue)
     let cuisineMatch = cuisineValue === "NA" || item.cuisine === cuisineValue
@@ -94,16 +119,14 @@ function filterRecipes() {
     let ratingsMatch = ratingsValue === "NA" || item.rating >= Number(ratingsValue)
     return searchMatch && cuisineMatch && mealMatch && levelMatch && ratingsMatch
   })
-
   if (matchingRecipes.length === 0) {
     recipeSection.innerHTML = "<h2>NO RECIPES FOUND</h2>"
   } else {
-    recipeSection.innerHTML= ""
+    recipeSection.innerHTML = ""
     matchingRecipes.forEach((item) => {
       recipeSection.innerHTML += createCard(item)
     })
   }
-
 }
 
 searchField.addEventListener("input", filterRecipes)
