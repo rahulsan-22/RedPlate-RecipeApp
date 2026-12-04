@@ -13,7 +13,8 @@ h3,
 span {
   font-family: "Playfair Display", serif;
 }
-p,h1{
+p,
+h1 {
   color: white;
 }
 
@@ -22,8 +23,8 @@ p,h1{
   background-color: red;
 }
 
-body{
-    background: linear-gradient(
+body {
+  background: linear-gradient(
     to top right,
     #f23636,
     #1a0606,
@@ -192,12 +193,20 @@ select:focus {
 .recipe-section {
   min-height: 55vh;
   display: grid;
-  grid-template-columns: repeat(3, auto);
   place-items: center;
+  grid-template-columns: repeat(3, auto);
+}
+
+.recipe-section > h2 {
+  text-align: center;
+  color: white;
+  width: 100vw;
+  margin: 0 auto;
+  font-size: 3rem;
 }
 
 .card {
-  min-height: 600px;
+  max-height: 600px;
   min-width: 400px;
   border: 1px solid rgba(255, 0, 0, 0.354);
   border-radius: 20px;
@@ -406,13 +415,19 @@ select:focus {
 }
 
 .fav-item-section {
-  min-height: 65vh;
+  max-height: 65vh;
   display: flex;
-  flex-direction: column;
+  /* flex-direction: ; */
   justify-content: center;
   align-items: center;
   gap: 1rem;
+  border: 2px solid red;
 }
+
+.fav-item-section > .card {
+  max-height: 400px;
+}
+
 #empty-icon {
   font-size: 5rem;
   color: red;
@@ -443,7 +458,7 @@ footer {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items:center;
+  align-items: center;
   gap: 1rem;
 }
 .link-one > h1 {
@@ -453,39 +468,44 @@ footer {
 .link-one > h1 > span {
   color: red;
 }
-.link-one>p{
+.link-one > p {
   font-size: 0.8rem;
   color: white;
   text-align: center;
 }
-.link-two,.link-three,.link-four{
+.link-two,
+.link-three,
+.link-four {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   gap: 1rem;
 }
-.link-two>p,.link-three>p:first-child,.link-four>p:first-child{
+.link-two > p,
+.link-three > p:first-child,
+.link-four > p:first-child {
   color: white;
   font-size: 1.2rem;
   font-weight: 600;
 }
-.link-two>a{
+.link-two > a {
   color: white;
   text-decoration: none;
   font-size: 1rem;
 }
-.link-three>p,.link-four>p{
+.link-three > p,
+.link-four > p {
   color: white;
   font-size: 1rem;
 }
-main{
+main {
   width: 100%;
   display: flex;
   justify-content: space-evenly;
   align-items: center;
 }
-main>div{
+main > div {
   height: 35px;
   width: 35px;
   border-radius: 50%;
@@ -503,6 +523,85 @@ main>div{
   justify-content: center;
   align-items: center;
   font-size: 1.1rem;
+  color: white;
+}
+
+/* ! Individual Recipes */
+#solo-recipe {
+  position: absolute;
+  left: 20%;
+  height: 600px;
+  width: 1000px;
+  border: 2px solid white;
+  overflow: auto;
+}
+
+.solo-recipe-image-section {
+  height: 80%;
+  background-color: white;
+  position: relative;
+}
+.solo-recipe-image-section > img {
+  height: 100%;
+  width: 100%;
+  filter: brightness(80%);
+  object-fit: cover;
+}
+#close-btn {
+  height: 40px;
+  width: 40px;
+  background-color: red;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  font-weight: 600;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+.solo-recipe-title {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+}
+.solo-recipe-title > p {
+  color: red;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.solo-recipe-title > h1 {
+  font-size: 3rem;
+}
+
+.solo-recipe-numbers{
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  width: 100%;
+  padding: 20px 0px;
+}
+
+.solo-recipe-numbers>aside{
+  border: 2px solid white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 15%;
+  border-radius: 20px;
+  padding: 10px 0px;
+}
+
+.solo-recipe-numbers>aside>h1{
+  font-size: 1.8rem;
+  color: red;
+}
+.solo-recipe-numbers>aside>p{
+font-size: 0.8rem;
   color: white;
 }
 
