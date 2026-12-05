@@ -195,6 +195,7 @@ select:focus {
   display: grid;
   place-items: center;
   grid-template-columns: repeat(3, auto);
+  position: relative;
 }
 
 .recipe-section > h2 {
@@ -529,11 +530,15 @@ main > div {
 /* ! Individual Recipes */
 #solo-recipe {
   position: absolute;
+  z-index: 100;
+   
   left: 20%;
   height: 600px;
   width: 1000px;
-  border: 2px solid white;
+  border: 1px solid rgba(255, 255, 255, 0.267);
   overflow: auto;
+  border-radius: 20px;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 }
 
 .solo-recipe-image-section {
@@ -576,7 +581,7 @@ main > div {
   font-size: 3rem;
 }
 
-.solo-recipe-numbers{
+.solo-recipe-numbers {
   display: flex;
   justify-content: space-evenly;
   align-items: center;
@@ -584,8 +589,8 @@ main > div {
   padding: 20px 0px;
 }
 
-.solo-recipe-numbers>aside{
-  border: 2px solid white;
+.solo-recipe-numbers > aside {
+  /* border: 2px solid white; */
   display: flex;
   justify-content: center;
   align-items: center;
@@ -596,12 +601,74 @@ main > div {
   padding: 10px 0px;
 }
 
-.solo-recipe-numbers>aside>h1{
+.solo-recipe-numbers > aside > h1 {
   font-size: 1.8rem;
   color: red;
 }
-.solo-recipe-numbers>aside>p{
-font-size: 0.8rem;
+.solo-recipe-numbers > aside > p {
+  font-size: 0.8rem;
   color: white;
 }
 
+.solo-ingredients-instructions {
+  height: 90%;
+  /* border: 2px solid white; */
+  display: flex;
+}
+.ingredients {
+  /* border: 2px solid yellow; */
+  flex-basis: 50%;
+}
+.instructions {
+  /* border: 2px solid yellow; */
+  flex-basis: 50%;
+}
+.solo-ingredients-instructions h1{
+  color: white;
+  margin: 20px;
+  border-left: 8px solid red;
+  border-radius: 2px;
+  padding-left: 10px;
+}
+
+ul,ol{
+  color: white;
+  font-size: 1.4rem;
+}
+li{
+  margin: 5px 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.281);
+  line-height: 2.2rem;
+}
+ul>li::marker{
+  color: red;
+}
+ol>li::marker{
+  color: white;
+  background-color: red;
+}
+.tags-fav{
+  padding: 10px 0px 20px;
+}
+.tags-fav>aside{
+padding: 10px;
+ display: flex;
+ gap: 1rem;
+}
+.tags-fav>aside>p{
+  color: white;
+  background-color: rgba(255, 0, 0, 0.229);
+  padding: 5px 10px;
+  border-radius: 30px;
+  font-weight: 600;
+}
+.tags-fav>button{
+  padding: 10px 30px;
+  border-radius: 30px;
+  background-color: red;
+  color:white;
+  margin: 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+}
