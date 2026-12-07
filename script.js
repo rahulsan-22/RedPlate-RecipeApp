@@ -28,11 +28,11 @@ async function extractingRecipeData() {
 
 function createCard(item) {
   return `
-       <div class="card">
+       <div class="card" onclick="displaySoloRecipe(${item.id})">
         <div class="img-section">
           <p class="recipe-level">${item.difficulty}</p>
           <img src=${item.image} alt=${item.name}>
-          <p class="wishlist" onclick="addToFavourites(${item.id})">
+          <p class="wishlist" onclick="event.stopPropagation(); addToFavourites(${item.id})">
             <i class="fa-solid fa-heart"></i>
           </p>
         </div>
@@ -54,6 +54,67 @@ function createCard(item) {
       `
 }
 
+function displaySoloRecipe(id) {
+  let selectedRecipe = allRecipes.find((item) => item.id === id)
+  let soloRecipeSection = document.getElementById("solo-recipe");
+  soloRecipeSection.innerHTML = `
+       <div class="solo-recipe-image-section">
+      <img src=${selectedRecipe.image} alt=${selectedRecipe.name}>
+      <p id="close-btn">x</p>
+      <div class="solo-recipe-title">
+        <p>${selectedRecipe.cuisine} - ${selectedRecipe.difficulty}</p>
+        <h1>${selectedRecipe.name}</h1>
+      </div>
+    </div>
+    <div class="solo-recipe-numbers">
+      <aside>
+        <h1>${selectedRecipe.prepTimeMinutes}m</h1>
+        <p>PREP</p>
+      </aside>
+      <aside>
+        <h1>${selectedRecipe.cookTimeMinutes}m</h1>
+        <p>COOK</p>
+      </aside>
+      <aside>
+        <h1>${selectedRecipe.servings}</h1>
+        <p>SERVINGS</p>
+      </aside>
+      <aside>
+        <h1>${selectedRecipe.caloriesPerServing}</h1>
+        <p>CALORIES</p>
+      </aside>
+      <aside>
+        <h1><i class="fa-solid fa-star"></i> ${selectedRecipe.rating}</h1>
+        <p>${selectedRecipe.reviewCount}</p>
+      </aside>
+    </div>
+    <div class="solo-ingredients-instructions">
+      <aside class="ingredients">
+        <h1>Ingredients</h1>
+        <ul type="disc">
+         ${selectedRecipe.ingredients.map(ing =>`<li>${ing}</li>`).join(" ")}
+        </ul>
+      </aside>
+      <aside class="instructions">
+        <h1>Instructions</h1>
+        <ol type="1">
+             ${selectedRecipe.instructions.map((ins) =>`<li>${ins}</li>`).join(" ")}
+        </ol>
+      </aside>
+    </div>
+    <div class="tags-fav">
+      <aside>
+           ${selectedRecipe.tags.map((tag) =>`<p>${tag}</p>`).join(" ")}
+      </aside>
+    </div>
+  `
+  soloRecipeSection.classList.add("show-recipe")
+  
+  document.getElementById("close-btn").addEventListener("click", () => {
+    soloRecipeSection.classList.remove("show-recipe")
+  })
+}
+
 function addToFavourites(id) {
   let selectedRecipe = allRecipes.find((item) => item.id === id)
   let alreadyExists = favouriteRecipes.find((item) => item.id === id)
@@ -73,7 +134,7 @@ function displayFavouriteRecipes() {
       <p id="empty-fav-caption">No favorites yet. Tap the heart on any recipe to save it.</p>
     `
   } else {
-    favRecipeSection.innerHTML = favouriteRecipes.map((item)=>createCard(item)).join(" ")
+    favRecipeSection.innerHTML = favouriteRecipes.map((item) => createCard(item)).join(" ")
   }
 }
 displayFavouriteRecipes()

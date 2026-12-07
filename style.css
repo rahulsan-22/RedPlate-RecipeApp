@@ -531,7 +531,7 @@ main > div {
 #solo-recipe {
   position: absolute;
   z-index: 100;
-   
+  display: none;
   left: 20%;
   height: 600px;
   width: 1000px;
@@ -539,6 +539,9 @@ main > div {
   overflow: auto;
   border-radius: 20px;
   box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+#solo-recipe.show-recipe {
+  display: block;
 }
 
 .solo-recipe-image-section {
@@ -623,7 +626,7 @@ main > div {
   /* border: 2px solid yellow; */
   flex-basis: 50%;
 }
-.solo-ingredients-instructions h1{
+.solo-ingredients-instructions h1 {
   color: white;
   margin: 20px;
   border-left: 8px solid red;
@@ -631,42 +634,43 @@ main > div {
   padding-left: 10px;
 }
 
-ul,ol{
+ul,
+ol {
   color: white;
   font-size: 1.4rem;
 }
-li{
+li {
   margin: 5px 40px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.281);
   line-height: 2.2rem;
 }
-ul>li::marker{
+ul > li::marker {
   color: red;
 }
-ol>li::marker{
+ol > li::marker {
   color: white;
   background-color: red;
 }
-.tags-fav{
+.tags-fav {
   padding: 10px 0px 20px;
 }
-.tags-fav>aside{
-padding: 10px;
- display: flex;
- gap: 1rem;
+.tags-fav > aside {
+  padding: 10px;
+  display: flex;
+  gap: 1rem;
 }
-.tags-fav>aside>p{
+.tags-fav > aside > p {
   color: white;
   background-color: rgba(255, 0, 0, 0.229);
   padding: 5px 10px;
   border-radius: 30px;
   font-weight: 600;
 }
-.tags-fav>button{
+.tags-fav > button {
   padding: 10px 30px;
   border-radius: 30px;
   background-color: red;
-  color:white;
+  color: white;
   margin: 10px;
   font-size: 1.1rem;
   font-weight: 600;
